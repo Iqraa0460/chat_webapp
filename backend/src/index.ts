@@ -13,7 +13,12 @@ const app = express();
 const server = http.createServer(app);
 
 // Configure CORS
-const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173';
+const corsOrigin = [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  process.env.CORS_ORIGIN
+].filter(Boolean) as string[];
+
 app.use(cors({
   origin: corsOrigin,
   methods: ['GET', 'POST'],
