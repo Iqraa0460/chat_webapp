@@ -32,6 +32,17 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+// Root welcome endpoint
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: "Welcome to the Premium Chat Application Server API!",
+    health: `${req.protocol}://${req.get('host')}/health`,
+    history: `${req.protocol}://${req.get('host')}/api/messages`
+  });
+});
+
+
 // Configure Socket.io
 const io = new Server(server, {
   cors: {
