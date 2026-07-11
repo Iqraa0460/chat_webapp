@@ -1,0 +1,12 @@
+/* Custom component-specific styling can be placed here or in specific module files. All global variables and overrides reside in index.css */
+
+.app-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
